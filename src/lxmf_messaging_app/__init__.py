@@ -1,5 +1,3 @@
-import os
-
 import arrow
 import click
 import LXMF
@@ -47,10 +45,6 @@ def send_msg():
 
     dest_hash = bytes.fromhex(to)
 
-    # known_destinations keys are *destination* hashes (e.g. "lxmf.delivery"),
-    # not identity hashes. Build the outbound destination using the same
-    # app name and aspect as register_delivery_identity; using dest.name here
-    # would include the identity hash as an extra aspect and produce the wrong hash.
     to_dest = RNS.Destination(
         RNS.Identity.recall(dest_hash),
         RNS.Destination.OUT,
