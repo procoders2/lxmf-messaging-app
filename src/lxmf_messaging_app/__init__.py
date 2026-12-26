@@ -13,10 +13,7 @@ WHO = qu.text("name").unsafe_ask()
 RNS.Reticulum()
 # RNS.loglevel = RNS.LOG_DEBUG
 router = LXMF.LXMRouter(
-    storagepath=os.path.join(
-        click.get_app_dir(APP_NAME),
-        str(arrow.utcnow().microsecond % 1000)
-    )
+    storagepath=click.get_app_dir(APP_NAME)
 )
 
 identity = RNS.Identity()
@@ -50,13 +47,21 @@ def send_msg():
 
     dest_hash = bytes.fromhex(to)
 
-    app_name, aspects = RNS.Destination.app_and_aspects_from_name(dest.name)  # pyright: ignore[reportOptionalMemberAccess]
+    # known_destinations keys are *destination* hashes (e.g. "lxmf.delivery"),
+    # not identity hashes. Build the outbound destination using the same
+    # app name and aspect as register_delivery_identity; using dest.name here
+    # would include the identity hash as an extra aspect and produce the wrong hash.
     to_dest = RNS.Destination(
         RNS.Identity.recall(dest_hash),
         RNS.Destination.OUT,
         RNS.Destination.SINGLE,
-        app_name, *aspects,
+        LXMF.APP_NAME,
+        "delivery",
     )
+    if not RNS.Transport.has_path(to_dest.hash):
+        print("No route to destination. Please try again.")
+        RNS.Transport.request_path(to_dest.hash)
+        return
 
     msg = LXMF.LXMessage(
         to_dest,
@@ -88,4 +93,7 @@ shell["send"] = send_msg
 shell["ann"] = announce
 shell["list"] = list_ids
 
-shell.run()
+def main():
+    shell.run()
+if __name__ == "__main__":
+    main()
