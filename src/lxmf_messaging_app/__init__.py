@@ -107,6 +107,7 @@ shell = Shell(prompt=f"{APP_NAME}> ", intro=f"Welcome to {APP_NAME}")
 shell["send"] = send_msg
 shell["ann"] = announce
 shell["list"] = list_ids
+shell["read"] = read
 
 @click.command()
 @click.option("-v", "--verbose", type=bool, default=False, flag_value=True)
