@@ -25,6 +25,7 @@ else:
     identity.to_file(str(ID_PATH))
 
 dest = router.register_delivery_identity(identity, display_name=WHO)
+messages = []
 
 def prompt_print(text):
     print(f"\n{text}\n{shell.prompt}", flush=True, end="")
@@ -38,9 +39,8 @@ def get_name(h):
         return LXMF.display_name_from_app_data(app_data)
 
 def on_lxmf_message(message: LXMF.LXMessage):
-    verified = "" if message.signature_validated else "!"
-    sender = get_name(message.source_hash)
-    prompt_print(f"[{verified}] {sender}:\n{message.title_as_string()}\n\t{message.content_as_string()}")
+    messages.append(message)
+    print("\a", flush=True)
 
 router.register_delivery_callback(on_lxmf_message)
 
@@ -94,6 +94,14 @@ def list_ids():
 def announce():
     """Announces your identity"""
     dest.announce()  # pyright: ignore[reportOptionalMemberAccess]
+
+@click.command()
+def read():
+    for message in messages:
+        verified = "" if message.signature_validated else "!"
+        sender = get_name(message.source_hash)
+        prompt_print(f"[{verified}] {sender}:\n{message.title_as_string()}\n\t{message.content_as_string()}")
+    message = []
 
 shell = Shell(prompt=f"{APP_NAME}> ", intro=f"Welcome to {APP_NAME}")
 shell["send"] = send_msg
