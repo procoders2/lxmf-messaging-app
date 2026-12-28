@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import arrow
 import click
 import LXMF
@@ -7,14 +9,21 @@ from custom_shell import Shell
 
 APP_NAME = "lma"
 WHO = qu.text("name").unsafe_ask()
+APP_PATH = Path(click.get_app_dir(APP_NAME))
+STORAGE_PATH = APP_PATH/"lxmf"
+ID_PATH = APP_PATH/"identity"
 
 RNS.Reticulum()
-# RNS.loglevel = RNS.LOG_DEBUG
 router = LXMF.LXMRouter(
-    storagepath=click.get_app_dir(APP_NAME)
+    storagepath=STORAGE_PATH
 )
 
-identity = RNS.Identity()
+if ID_PATH.exists():
+    identity = RNS.Identity.from_file(ID_PATH)
+else:
+    identity = RNS.Identity()
+    identity.to_file(ID_PATH)
+
 dest = router.register_delivery_identity(identity, display_name=WHO)
 
 def prompt_print(text):
