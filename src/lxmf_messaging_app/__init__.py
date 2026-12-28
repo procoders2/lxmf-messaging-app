@@ -10,19 +10,19 @@ from custom_shell import Shell
 APP_NAME = "lma"
 WHO = qu.text("name").unsafe_ask()
 APP_PATH = Path(click.get_app_dir(APP_NAME))
-STORAGE_PATH = str(APP_PATH/"lxmf")
-ID_PATH = str(APP_PATH/"identity")
+STORAGE_PATH = APP_PATH/"lxmf"
+ID_PATH = APP_PATH/"identity"
 
 RNS.Reticulum()
 router = LXMF.LXMRouter(
-    storagepath=STORAGE_PATH
+    storagepath=str(STORAGE_PATH)
 )
 
 if ID_PATH.exists():
-    identity = RNS.Identity.from_file(ID_PATH)
+    identity = RNS.Identity.from_file(str(ID_PATH))
 else:
     identity = RNS.Identity()
-    identity.to_file(ID_PATH)
+    identity.to_file(str(ID_PATH))
 
 dest = router.register_delivery_identity(identity, display_name=WHO)
 
