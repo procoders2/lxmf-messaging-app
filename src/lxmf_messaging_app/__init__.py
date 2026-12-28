@@ -10,8 +10,8 @@ from custom_shell import Shell
 APP_NAME = "lma"
 WHO = qu.text("name").unsafe_ask()
 APP_PATH = Path(click.get_app_dir(APP_NAME))
-STORAGE_PATH = APP_PATH/"lxmf"
-ID_PATH = APP_PATH/"identity"
+STORAGE_PATH = str(APP_PATH/"lxmf")
+ID_PATH = str(APP_PATH/"identity")
 
 RNS.Reticulum()
 router = LXMF.LXMRouter(
