@@ -101,7 +101,7 @@ shell["ann"] = announce
 shell["list"] = list_ids
 
 @click.command()
-@click.option("-v", "--verbose", type=bool, default=False)
+@click.option("-v", "--verbose", type=bool, default=False, flag_value=True)
 def main(verbose):
     RNS.loglevel = 5 if verbose else 0
     shell.run()
