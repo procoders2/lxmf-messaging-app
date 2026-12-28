@@ -29,7 +29,7 @@ def get_name(h):
 def on_lxmf_message(message: LXMF.LXMessage):
     verified = "" if message.signature_validated else "!"
     sender = get_name(message.source_hash)
-    print(f"[{verified}] {sender}:\n{message.title_as_string()}\n\t{message.content_as_string()}", flush=True)
+    print(f"\n[{verified}] {sender}:\n{message.title_as_string()}\n\t{message.content_as_string()}", flush=True)
 
 router.register_delivery_callback(on_lxmf_message)
 
