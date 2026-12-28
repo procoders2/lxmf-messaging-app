@@ -100,7 +100,10 @@ shell["send"] = send_msg
 shell["ann"] = announce
 shell["list"] = list_ids
 
-def main():
+@click.command()
+@click.option("-v", "--verbose", type=bool, default=False)
+def main(verbose):
+    RNS.loglevel = 5 if verbose else 0
     shell.run()
 if __name__ == "__main__":
     main()
