@@ -1,6 +1,6 @@
 # lxmf-messaging-app
 
-`lxmf-messaging-app` is a `LXMF` based messaging app that runs in the CLI.
+`lxmf-messaging-app` is a `LXMF` based messaging app that runs in the command line.
 
 ## Installation
 
