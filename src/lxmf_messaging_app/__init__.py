@@ -75,8 +75,10 @@ def list_ids():
     """Lists all announced identities and their usernames"""
     for user, data in RNS.Identity.known_destinations.items():
         name = LXMF.display_name_from_app_data(RNS.Identity.recall_app_data(user))
+        last_seen = arrow.get(data[0]).humanize()
+        has_path = RNS.Transport.has_path(user.hash)
         print(
-            f"{user.hex()}: {name} (last seen {arrow.get(data[0]).humanize()})"
+            f"{user.hex()}: {click.style(name, bold=has_path)} (last seen {last_seen})"
         )
 
 @click.command()
