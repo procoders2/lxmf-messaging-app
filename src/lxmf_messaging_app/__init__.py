@@ -102,7 +102,7 @@ def read():
         verified = "" if message.signature_validated else "!"
         sender = get_name(message.source_hash)
         timestamp = f"@ {arrow.get(message.timestamp)}" if message.timestamp else ""
-        prompt_print(f"{timestamp} [{verified}] {sender}:\n{message.title_as_string()}\n\t{message.content_as_string()}")
+        print(f"{timestamp} [{verified}] {sender}:\n{message.title_as_string()}\n\t{message.content_as_string()}")
     messages = []
 
 shell = Shell(prompt=f"{APP_NAME}> ", intro=f"Welcome to {APP_NAME}")
