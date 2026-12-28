@@ -17,9 +17,11 @@ router = LXMF.LXMRouter(
 identity = RNS.Identity()
 dest = router.register_delivery_identity(identity, display_name=WHO)
 
+def prompt_print(text):
+    print(f"\n{text}\n{shell.prompt}", flush=True, end="")
 
-on_delivered = lambda m: print(f"Delivered \"{m.title_as_string()}\"")
-on_failed = lambda m: print(f"Failed to deliver \"{m.title_as_string()}\"")
+on_delivered = lambda m: prompt_print(f"Delivered \"{m.title_as_string()}\"")
+on_failed = lambda m: prompt_print(f"Failed to deliver \"{m.title_as_string()}\"")
 
 def get_name(h):
     app_data = RNS.Identity.recall_app_data(h)
@@ -29,7 +31,7 @@ def get_name(h):
 def on_lxmf_message(message: LXMF.LXMessage):
     verified = "" if message.signature_validated else "!"
     sender = get_name(message.source_hash)
-    print(f"\n[{verified}] {sender}:\n{message.title_as_string()}\n\t{message.content_as_string()}", flush=True)
+    prompt_print(f"[{verified}] {sender}:\n{message.title_as_string()}\n\t{message.content_as_string()}")
 
 router.register_delivery_callback(on_lxmf_message)
 
