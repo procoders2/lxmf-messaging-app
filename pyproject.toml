@@ -6,7 +6,7 @@ readme = "README.md"
 authors = [
     { name = "danesh-418", email = "355516010+danesh-418@users.noreply.github.com" }
 ]
-requires-python = ">=3.10"
+requires-python = ">=3.12"
 dependencies = [
     "arrow>=1.4.0",
     "custom-shell",

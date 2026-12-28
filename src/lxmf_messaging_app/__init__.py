@@ -101,7 +101,7 @@ def read():
     for message in messages:
         verified = "" if message.signature_validated else "!"
         sender = get_name(message.source_hash)
-        timestamp = f"@ {arrow.get(message.timestamp)}" if message.timestamp else ""
+        timestamp = f"@ {arrow.get(message.timestamp).format("YYYY-MM-DD HH:mm:ss")}" if message.timestamp else ""
         print(f"{timestamp} [{verified}] {sender}:\n{message.title_as_string()}\n\t{message.content_as_string()}")
     messages = []
 
