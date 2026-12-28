@@ -40,7 +40,7 @@ def get_name(h):
 
 def on_lxmf_message(message: LXMF.LXMessage):
     messages.append(message)
-    print("\a", flush=True)
+    print("\a", flush=True, end="")
 
 router.register_delivery_callback(on_lxmf_message)
 
