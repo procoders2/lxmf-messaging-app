@@ -25,7 +25,7 @@ else:
     identity.to_file(str(ID_PATH))
 
 dest = router.register_delivery_identity(identity, display_name=WHO)
-messages = []
+messages: list[LXMF.LXMessage] = []
 
 def prompt_print(text):
     print(f"\n{text}\n{shell.prompt}", flush=True, end="")
@@ -97,11 +97,13 @@ def announce():
 
 @click.command()
 def read():
+    global messages
     for message in messages:
         verified = "" if message.signature_validated else "!"
         sender = get_name(message.source_hash)
-        prompt_print(f"[{verified}] {sender}:\n{message.title_as_string()}\n\t{message.content_as_string()}")
-    message = []
+        timestamp = f"@ {arrow.get(message.timestamp)}" if message.timestamp else ""
+        prompt_print(f"{timestamp} [{verified}] {sender}:\n{message.title_as_string()}\n\t{message.content_as_string()}")
+    messages = []
 
 shell = Shell(prompt=f"{APP_NAME}> ", intro=f"Welcome to {APP_NAME}")
 shell["send"] = send_msg
