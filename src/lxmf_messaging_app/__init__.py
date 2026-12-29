@@ -49,12 +49,12 @@ router.register_delivery_callback(on_lxmf_message)
 @click.command()
 def write_msg():
     """Sends a message"""
-    title = qu.text("title").unsafe_ask()
-    text = qu.text("message").unsafe_ask()
     to = qu.select(
         "to",
         [qu.Choice(value=idnt.hex(), title=get_name(idnt)) for idnt in RNS.Identity.known_destinations]
     ).unsafe_ask()
+    title = qu.text("title").unsafe_ask()
+    text = qu.text("message").unsafe_ask()
 
     dest_hash = bytes.fromhex(to)
 
