@@ -47,7 +47,7 @@ def on_lxmf_message(message: LXMF.LXMessage):
 router.register_delivery_callback(on_lxmf_message)
 
 @click.command()
-def write_msg():
+def write_send_msg():
     """Sends a message"""
     to = qu.select(
         "to",
@@ -76,7 +76,7 @@ def write_msg():
     outbox.append(msg)
     msg.register_delivery_callback(on_delivered)
     msg.register_failed_callback(on_failed)
-    router.handle_outbound(msg)
+    send()
 
 @click.command()
 def list_ids():
@@ -114,11 +114,11 @@ def send():
         router.handle_outbound(msg)
 
 shell = Shell(prompt=f"{APP_NAME}> ", intro=f"Welcome to {APP_NAME}")
-shell["write"] = write_msg
+shell["send"] = write_send_msg
 shell["ann"] = announce
 shell["list"] = list_ids
 shell["read"] = read
-shell["send"] = send
+shell["resend"] = send
 
 def main():
     shell.run()
