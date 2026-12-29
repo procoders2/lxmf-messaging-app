@@ -98,14 +98,14 @@ def announce():
 def read():
     global messages
     for message in messages:
-        verified = "" if message.signature_validated else "!"
+        verified = " " if message.signature_validated else "!"
         sender = get_name(message.source_hash)
         timestamp = f"@ {arrow.get(message.timestamp).format("YYYY-MM-DD HH:mm:ss")}" if message.timestamp else ""
         print(f"{timestamp} [{verified}] {sender}:\n{message.title_as_string()}\n\t{message.content_as_string()}")
     messages = []
 
-@click.command()
 def send():
+    """Sends all messages in outbox."""
     for msg in outbox:
         if not RNS.Transport.has_path(msg.destination.hash):  # pyright: ignore[reportOptionalMemberAccess]
             print("No route to destination.")
@@ -118,7 +118,7 @@ shell["send"] = write_send_msg
 shell["ann"] = announce
 shell["list"] = list_ids
 shell["read"] = read
-shell["resend"] = send
+shell["resend"] = click.command(send)
 
 def main():
     shell.run()
