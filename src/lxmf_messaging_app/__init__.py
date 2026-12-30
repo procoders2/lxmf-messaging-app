@@ -110,7 +110,7 @@ def send():
         if not RNS.Transport.has_path(msg.destination.hash):  # pyright: ignore[reportOptionalMemberAccess]
             print("No route to destination.")
             RNS.Transport.request_path(msg.destination.hash)  # pyright: ignore[reportOptionalMemberAccess]
-            return
+            continue
         router.handle_outbound(msg)
 
 shell = Shell(prompt=f"{APP_NAME}> ", intro=f"Welcome to {APP_NAME}")
